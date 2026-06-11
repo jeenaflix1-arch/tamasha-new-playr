@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Live TV Player</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            overflow: hidden; /* Prevents scrollbars */
+        }
+
+        .player-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .iframe-wrapper {
+            flex-grow: 1;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            background-color: #000;
+        }
+
+        /* Hack to hide the top navigation bar of the embedded site */
+        .iframe-wrapper iframe {
+            position: absolute;
+            top: -60px; /* Adjust this value if the top bar is thicker/thinner */
+            left: 0;
+            width: 100%;
+            height: calc(100% + 60px); 
+            border: none;
+        }
+
+        /* News Ticker Styles (Positioned on top of the bottom content to make it seamless) */
+        .ticker-container {
+            display: flex;
+            align-items: center;
+            background-color: #1a1a1a;
+            height: 45px;
+            border-top: 2px solid #333;
+            width: 100%;
+            z-index: 20;
+        }
+
+        .live-badge {
+            background-color: #ff0000;
+            color: #ffffff;
+            font-weight: bold;
+            padding: 0 20px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            z-index: 21;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.5);
+        }
+
+        .marquee-wrapper {
+            flex-grow: 1;
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 25s linear infinite;
+            font-size: 16px;
+            color: #f1f1f1;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="player-container">
+        <!-- Video Area -->
+        <div class="iframe-wrapper">
+            <iframe 
+                src="https://jena-flex-tv-stream.lovable.app/" 
+                allow="autoplay; encrypted-media; fullscreen" 
+                sandbox="allow-scripts allow-same-origin allow-presentation">
+            </iframe>
+        </div>
+
+        <!-- Live News Ticker Area -->
+        <div class="ticker-container">
+            <div class="live-badge">LIVE</div>
+            <div class="marquee-wrapper">
+                <div class="marquee-content">
+                    News Update: Welcome to the live stream. This is where your custom news updates, announcements, and important information will scroll continuously. 
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
